@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Anuradha • Will You Be Mine? 💖 Indian Valentine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #ffd6c2 100%);
+      font-family: 'Segoe UI', system-ui, 'Poppins', 'Arial', 'sans-serif';
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      touch-action: pan-y; /* smooth vertical scrolling but prevent horizontal overflow */
+      padding: 16px;
+    }
+
+    /* Animated heart background - optimized for mobile */
+    .heart-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.5;
+      animation: floatHeart 8s infinite ease-in-out;
+      color: #e34234;
+      text-shadow: 0 0 5px #ffb7c5;
+      will-change: transform;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.4);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(15deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* main card - responsive & mobile first */
+    .card {
+      background: rgba(255, 250, 245, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 56px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 6px #ffdde1, 0 0 0 10px #ffb347;
+      padding: 1.6rem 1.4rem 2rem;
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      z-index: 10;
+      transition: 0.2s;
+      border: 1px solid rgba(255, 200, 100, 0.6);
+    }
+
+    /* desi touch */
+    .desi-sticker {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #c31432, #ff4b2b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 10px 0 5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      font-size: 1.1rem;
+      color: #b83b2c;
+      background: #fff0e7;
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+      margin: 5px 0 16px;
+      font-weight: bold;
+    }
+
+    .question {
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: #aa2e1e;
+      background: #fff1e6;
+      padding: 14px 8px;
+      border-radius: 50px;
+      margin: 12px 0;
+      border: 2px dashed #ff8c5a;
+      word-break: break-word;
+    }
+
+    .question span {
+      display: inline-block;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 25px 0 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background: #e8432e;
+      color: white;
+      text-shadow: 0 1px 0 #7a2e1a;
+      border-bottom: 3px solid #a12210;
+      flex-shrink: 0;
+    }
+
+    #yesBtn:active {
+      transform: scale(0.97);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    #noBtn {
+      background: #555555;
+      color: #f0f0f0;
+      text-shadow: 0 1px 0 #1f1f1f;
+      border-bottom: 3px solid #2c2c2c;
+      cursor: pointer;
+      position: relative;
+      touch-action: none;
+      transition: left 0.18s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.18s cubic-bezier(0.34, 1.2, 0.64, 1);
+      will-change: left, top;
+    }
+
+    .catch-phrase {
+      margin: 20px 0 5px;
+      font-size: 1rem;
+      background: #fff2cc;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: bold;
+      color: #c2421a;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.7rem;
+      color: #aa5c42;
+    }
+
+    /* celebration modal */
+    .celebration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.25s ease;
+      padding: 16px;
+    }
+
+    .celebration-card {
+      background: #fffef7;
+      max-width: 360px;
+      width: 85%;
+      border-radius: 48px;
+      padding: 28px 18px;
+      text-align: center;
+      border: 6px solid #ffb347;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+      animation: bouncePop 0.35s;
+    }
+
+    @keyframes bouncePop {
+      0% { transform: scale(0.8); opacity: 0; }
+      80% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .celebrate-msg {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(145deg, #ff416c, #ff4b2b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .highfive {
+      font-size: 3rem;
+      margin: 10px;
+    }
+
+    .close-celebrate {
+      margin-top: 20px;
+      background: #ff6b4a;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* floating message toast */
+    .floating-toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e8432e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      z-index: 1500;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      max-width: 90vw;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      border: 2px solid #ffd966;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      font-family: monospace;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.2rem 1rem 1.6rem;
+        border-radius: 48px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .question {
+        font-size: 1.4rem;
+        padding: 12px 6px;
+      }
+      button {
+        font-size: 1.3rem;
+        padding: 10px 20px;
+      }
+      .desi-sticker {
+        gap: 8px;
+        font-size: 1.5rem;
+      }
+      .catch-phrase {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .buttons {
+        gap: 15px;
+      }
+      button {
+        font-size: 1.2rem;
+        padding: 8px 18px;
+      }
+      .question {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* disable double tap zoom on buttons */
+    button {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+
+<div class="heart-bg" id="heartContainer"></div>
+
+<div class="card">
+  <div class="desi-sticker">
+    <span>🌹💘🥰</span>
+    <span>🇮🇳❤️‍🔥</span>
+    <span>✨🍫✨</span>
+  </div>
+  <h1>Hey Anuradha ❤️</h1>
+  <div class="sub">💕 Dil Ki Baat 💕</div>
+  <div class="question">
+    🥺 Will You Be <span style="color:#e8432e;">Mine</span>? 🥺<br>
+    <span style="font-size:0.9rem;">💌 Iss Valentine pe sirf tum 💌</span>
+  </div>
+
+  <div class="buttons">
+    <button id="yesBtn">💖 Haan Ji! 💖</button>
+    <button id="noBtn">🚫 Nahi Ji 🚫</button>
+  </div>
+  <div class="catch-phrase">
+    🫢 "Nahi" waala button hai smart • touch nahi kar sakte 😜
+  </div>
+  <footer>
+    🌸 Pyaar, Hasna & Thodi Shararat | Desi V-Day 🌸
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const bodyEl = document.body;
+    
+    // Helper: show floating message (for mobile & desktop)
+    let activeToast = null;
+    let toastTimeout = null;
+    function showToast(message, bgColor = '#e8432e') {
+      if (activeToast) {
+        activeToast.remove();
+        if (toastTimeout) clearTimeout(toastTimeout);
+      }
+      const toast = document.createElement('div');
+      toast.className = 'floating-toast';
+      toast.innerText = message;
+      toast.style.backgroundColor = bgColor;
+      document.body.appendChild(toast);
+      activeToast = toast;
+      toastTimeout = setTimeout(() => {
+        if (toast && toast.remove) toast.remove();
+        if (activeToast === toast) activeToast = null;
+      }, 1800);
+    }
+
+    // ---------- POSITIONING LOGIC FOR "NO" BUTTON (mobile-friendly) ----------
+    // Get safe position inside viewport (considering safe margins + avoids covering yes button too much? but fun)
+    function getRandomPositionForNo(btn) {
+      const btnRect = btn.getBoundingClientRect();
+      const btnWidth = btn.offsetWidth;
+      const btnHeight = btn.offsetHeight;
+      const margin = 20;
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      
+      let maxX = windowWidth - btnWidth - margin;
+      let maxY = windowHeight - btnHeight - margin;
+      if (maxX < margin) maxX = margin;
+      if (maxY < margin) maxY = margin;
+      
+      let randX = Math.random() * (maxX - margin) + margin;
+      let randY = Math.random() * (maxY - margin) + margin;
+      randX = Math.min(maxX, Math.max(margin, randX));
+      randY = Math.min(maxY, Math.max(margin, randY));
+      
+      // Optional: avoid overlapping the yes button area for comfort, but not mandatory (just for fun)
+      const yesRect = yesBtn.getBoundingClientRect();
+      let collision = (randX < yesRect.right + 20 && randX + btnWidth > yesRect.left - 20 &&
+                       randY < yesRect.bottom + 20 && randY + btnHeight > yesRect.top - 20);
+      if (collision) {
+        // Try to shift a bit
+        randX = (randX + 70) % (maxX - margin) + margin;
+        randY = (randY + 50) % (maxY - margin) + margin;
+        randX = Math.min(maxX, Math.max(margin, randX));
+        randY = Math.min(maxY, Math.max(margin, randY));
+      }
+      return { x: randX, y: randY };
+    }
+    
+    // Move the no button to new absolute position (with smooth transition)
+    function moveNoButton(instant = false) {
+      if (!noBtn) return;
+      // Ensure fixed position and high z-index
+      noBtn.style.position = 'fixed';
+      noBtn.style.zIndex = '999';
+      const { x, y } = getRandomPositionForNo(noBtn);
+      if (instant) {
+        noBtn.style.transition = 'none';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        // force reflow
+        noBtn.offsetHeight;
+        noBtn.style.transition = 'left 0.18s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.18s cubic-bezier(0.34, 1.2, 0.64, 1)';
+      } else {
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+      }
+      // tiny random rotate for fun (Indian thoda twist)
+      const rot = (Math.random() - 0.5) * 6;
+      noBtn.style.transform = `rotate(${rot}deg)`;
+      setTimeout(() => {
+        if (noBtn) noBtn.style.transform = 'rotate(0deg)';
+      }, 200);
+    }
+    
+    // Initial placement: relative to screen center-right but not over yes
+    function setInitialNoPosition() {
+      if (!noBtn) return;
+      noBtn.style.position = 'fixed';
+      noBtn.style.zIndex = '999';
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      let leftPos = winW - 130;
+      let topPos = winH / 2 + 40;
+      if (leftPos + noBtn.offsetWidth > winW - 15) leftPos = winW - noBtn.offsetWidth - 15;
+      if (topPos + noBtn.offsetHeight > winH - 30) topPos = winH - noBtn.offsetHeight - 30;
+      if (topPos < 50) topPos = 70;
+      if (leftPos < 20) leftPos = 20;
+      noBtn.style.left = leftPos + 'px';
+      noBtn.style.top = topPos + 'px';
+      noBtn.style.transition = 'left 0.18s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.18s cubic-bezier(0.34, 1.2, 0.64, 1)';
+    }
+    
+    // ----- DISABLE ALL CLICKS & TOUCH ON NO BUTTON (unclickable + move) -----
+    function makeNoButtonUnclickableAndDodge() {
+      // Block all pointer events to ensure no accidental "click"
+      const preventActions = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButton(false);
+        showToast("🙅‍♀️ Arre! Nahi nahi! 😂 Nahi dabega!", "#b64926");
+        return false;
+      };
+      
+      // Multiple events to cover all interactions on mobile & desktop
+      noBtn.addEventListener('click', preventActions);
+      noBtn.addEventListener('mousedown', preventActions);
+      noBtn.addEventListener('touchstart', preventActions, { passive: false });
+      noBtn.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+      noBtn.addEventListener('touchend', preventActions);
+      noBtn.addEventListener('mouseenter', () => {
+        // move on hover for desktop, on mobile mouseenter still works but we dodge
+        moveNoButton(false);
+        showToast("🏃‍♂️ Bhago! 'Nahi' button bhaag raha hai! 😂", "#e67e22");
+      });
+      // For touch devices: move as soon as finger gets near (no direct click needed)
+      noBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        moveNoButton(false);
+        showToast("📱 Touch miss ho gaya! Nahi ko haath mat lagao 😜", "#d35400");
+      }, { passive: false });
+    }
+    
+    // Global capture to ensure no one can click no button through any means
+    document.addEventListener('click', (e) => {
+      if (e.target === noBtn || noBtn.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButton(false);
+        showToast("❌ 'Nahi' bolne ka try? Nahi milega! 😝", "#b34b2e");
+        return false;
+      }
+    }, true);
+    
+    document.addEventListener('touchstart', (e) => {
+      let target = e.target;
+      if (target === noBtn || noBtn.contains(target)) {
+        e.preventDefault();
+        moveNoButton(false);
+        showToast("🔥 Nahi button ko haath mat lagao! Haan bolo ❤️", "#c0392b");
+        return false;
+      }
+    }, { passive: false, capture: true });
+    
+    // ---------- CELEBRATION ON YES (DESI MASTI) ----------
+    function burstMobileHearts() {
+      for (let i = 0; i < 24; i++) {
+        const h = document.createElement('div');
+        h.innerText = ['❤️', '💖', '💘', '🌹', '🇮🇳', '🥰', '✨', '💞'][Math.floor(Math.random() * 8)];
+        h.style.position = 'fixed';
+        h.style.left = Math.random() * 100 + '%';
+        h.style.bottom = '-20px';
+        h.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+        h.style.pointerEvents = 'none';
+        h.style.zIndex = '2001';
+        h.style.animation = 'floatHeart 1.2s ease-out forwards';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1300);
+      }
+    }
+    
+    function celebrateYes() {
+      const existingOverlay = document.querySelector('.celebration');
+      if (existingOverlay) existingOverlay.remove();
+      
+      const overlayDiv = document.createElement('div');
+      overlayDiv.className = 'celebration';
+      overlayDiv.innerHTML = `
+        <div class="celebration-card">
+          <div class="highfive">🎉💖🥳🇮🇳💖</div>
+          <div class="celebrate-msg">💘 Haan! Main Tumhari! 💘</div>
+          <p style="font-size:1.3rem; margin:12px; font-weight:bold;">Anuradha ❤️ You made my year!</p>
+          <p style="font-size:1rem; background:#ffecb3; padding:8px; border-radius:40px;">✨ Chai, Samose aur Tum ~ Bas yahi chahiye ✨</p>
+          <div style="font-size:2rem">🥰❤️‍🔥💑🌸</div>
+          <button class="close-celebrate">💞 Bahut Pyaar 💞</button>
+        </div>
+      `;
+      document.body.appendChild(overlayDiv);
+      burstMobileHearts();
+      // additional jhakaas confetti-like effect on mobile/desktop
+      for (let s=0; s<12; s++) {
+        setTimeout(() => burstMobileHearts(), s*80);
+      }
+      
+      const closeCeleb = overlayDiv.querySelector('.close-celebrate');
+      closeCeleb.addEventListener('click', () => {
+        overlayDiv.remove();
+      });
+      closeCeleb.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        overlayDiv.remove();
+      });
+    }
+    
+    // resize handler: reposition no button if needed to avoid going out of screen
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (noBtn && noBtn.style.position === 'fixed') {
+          const rect = noBtn.getBoundingClientRect();
+          const winW = window.innerWidth;
+          const winH = window.innerHeight;
+          let newL = rect.left;
+          let newT = rect.top;
+          if (rect.right > winW - 8) newL = winW - rect.width - 8;
+          if (rect.left < 8) newL = 8;
+          if (rect.bottom > winH - 8) newT = winH - rect.height - 8;
+          if (rect.top < 8) newT = 8;
+          if (newL !== rect.left || newT !== rect.top) {
+            noBtn.style.left = newL + 'px';
+            noBtn.style.top = newT + 'px';
+          }
+        }
+      }, 150);
+    });
+    
+    // Auto random movement every 4 seconds to tease (only if not hover? but it's fun for mobile)
+    let moveInterval;
+    function startRandomNoMovement() {
+      if (moveInterval) clearInterval(moveInterval);
+      moveInterval = setInterval(() => {
+        if (noBtn && document.body.contains(noBtn)) {
+          // 40% chance to move randomly to add extra indian "mazaa"
+          if (Math.random() < 0.45) {
+            moveNoButton(false);
+          }
+        }
+      }, 3800);
+    }
+    
+    // Floating Hearts generator (optimized for mobile)
+    function generateHearts() {
+      const container = document.getElementById('heartContainer');
+      const symbols = ['❤️', '💖', '💕', '💗', '💓', '🧡', '💛', '🤍', '💘', '🇮🇳', '🌹', '🌸', '✨'];
+      const heartCount = Math.min(35, window.innerWidth < 500 ? 28 : 45);
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        heart.style.animationDelay = (Math.random() * 8) + 's';
+        heart.style.opacity = Math.random() * 0.6 + 0.25;
+        container.appendChild(heart);
+      }
+    }
+    
+    // init Yes button action
+    function initYesButton() {
+      yesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        celebrateYes();
+        // additional happy toast
+        showToast("❤️‍🔥 Wah! Anuradha ne Haan kaha! ❤️‍🔥", "#27ae60");
+      });
+      yesBtn.addEventListener('touchstart', (e) => {
+        // just to ensure fast response on mobile
+        e.preventDefault();
+        celebrateYes();
+        showToast("💖 Best decision ever! 💖", "#e67e22");
+      });
+    }
+    
+    // Additional funny messages on page load for Indian touch
+    function welcomeDhamaka() {
+      setTimeout(() => {
+        showToast("💌 Anuradha, 'Nahi' waala button bhagega! Sirf Haan dabao 💌", "#c0392b");
+      }, 600);
+      setTimeout(() => {
+        moveNoButton(true);
+      }, 1000);
+    }
+    
+    // startup all
+    function boot() {
+      generateHearts();
+      setInitialNoPosition();
+      makeNoButtonUnclickableAndDodge();
+      initYesButton();
+      startRandomNoMovement();
+      welcomeDhamaka();
+      // additional small fix for orientation change
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          if (noBtn) moveNoButton(true);
+        }, 80);
+      });
+    }
+    
+    boot();
+  })();
+</script>
+</body>
+</html>
